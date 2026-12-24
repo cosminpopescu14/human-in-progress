@@ -1,0 +1,37 @@
+---
+const {title} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title} · Human in Progress</title>
+</head>
+<body>
+  <header><a href={import.meta.env.BASE_URL}>cosmin<span>_</span></a><small>PUBLIC NOTEBOOK</small></header>
+  <main><slot /></main>
+  <footer>Still under development. Both the website and its author.</footer>
+</body>
+</html>
+<style is:global>
+  :root{--bg:#faf8f2;--ink:#212720;--accent:#a5391e;--line:#d6d5ca;--muted:#586056}
+  @media(prefers-color-scheme:dark){
+    :root{--bg:#171917;--ink:#f7f3e8;--accent:#ff976e;--line:#424740;--muted:#bcc4b9}
+  }
+  body{margin:auto;max-width:760px;padding:0 6vw;background:var(--bg);color:var(--ink);font:18px/1.65 system-ui;overflow-wrap:anywhere}
+  header,footer,small{font:13px/1.6 monospace;color:var(--muted)}
+  header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:9vh}
+  header a{font:bold 23px monospace;color:var(--ink);text-decoration:none}
+  span,a,button[aria-pressed=true]{color:var(--accent)}
+  h1,h2{font:normal clamp(40px,7vw,72px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:16px 0}
+  h2{font-size:32px}
+  footer{margin:72px 0 32px;border-top:1px solid var(--line);padding-top:18px}
+  button{font:14px monospace;background:none;color:var(--muted);padding:10px 0;margin-right:18px;border:0;cursor:pointer}
+  button[aria-pressed=true],button:hover{text-decoration:underline;text-underline-offset:5px}
+  section{margin-top:54px}
+  article{border-top:1px solid var(--line);padding:24px 0}
+  article a{color:inherit;text-decoration:none}
+  article a:hover{color:var(--accent)}
+  img{max-width:100%}pre{padding:16px;overflow:auto}
+</style>
