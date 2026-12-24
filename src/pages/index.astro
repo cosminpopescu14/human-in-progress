@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import { posts } from '../posts.js';
+const tags = new Set(posts.flatMap(post => post.tags));
+---
+<Page title="Notes">
+  <h1>Human in <em>Progress<span>.</span></em></h1>
+  <small>Cosmin · Software engineer. Social dancer.</small>
+  <p>I write about what I'm learning, what I'm questioning and what I'm still getting wrong.</p>
+  <section aria-label="Notes">
+    <button aria-pressed="true" data-tag="">All notes</button>
+    {Array.from(tags).map(tag => <button aria-pressed="false" data-tag={tag}>{tag}</button>)}
+    {posts.map(post => <article data-tags={JSON.stringify(post.tags)}>
+      <small>{post.example && "Example · "}{post.date} · <span>{post.status}</span> · {post.minutes} min</small>
+      <h2><a href={import.meta.env.BASE_URL + post.slug + '/'}>{post.title} ↗</a></h2>
+      <small>{post.tags.join(' / ')}</small>
+    </article>)}
+  </section>
+</Page>
+<script>
+  const buttons = document.querySelectorAll('button[data-tag]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const tag = button.getAttribute('data-tag');
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+    document.querySelectorAll<HTMLElement>('article').forEach(row => {
+      row.hidden = !!tag && !JSON.parse(row.dataset.tags!).includes(tag);
+    });
+  }));
+</script>
